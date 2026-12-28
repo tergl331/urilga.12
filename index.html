@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шинэ гэрийн урилга</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f5ef;
+    color: #594b37;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: #fffefa;
+    border: 2px solid #c5a66b;
+    outline: 1px solid #c5a66b;
+    outline-offset: 7px;
+    max-width: 500px;
+    width: 100%;
+    padding: 45px 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px #b9a77b30;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.small {
+    color: #b49355;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 34px;
+    color: #a8894e;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.line {
+    width: 100px;
+    height: 1px;
+    background: #c5a66b;
+    margin: 25px auto;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.details {
+    margin: 25px 0;
+    background: #faf7f0;
+    padding: 20px;
+    line-height: 2.2;
+}
+
+button {
+    background: #b99a5c;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: #98783d;
+}
+
+#invitation {
+    display: none;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    color: #b49355;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+#address {
+    margin-top: 15px;
+    color: #473603;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+    <div id="cover">
+        <div class="icon">✨</div>
+        <div class="small">SPECIAL INVITATION</div>
+        <h1>Шинэ гэрийн<br>найр</h1>
+        <div class="line"></div>
+
+        <p>
+            Бидний шинэ байрны цайллаганд<br>
+            хүрэлцэн ирэхийг урьж байна.
+        </p>
+
+        <button onclick="openInvite()">Урилга нээх ♡</button>
+    </div>
+
+    <div id="invitation">
+
+        <div class="small">YOU ARE INVITED</div>
+        <h1>Тавтай морилно уу!</h1>
+        <div class="line"></div>
+
+        <p>
+            Эрхэм хүндэт таныг<br>
+            бидний шинэ гэрийн цайллаганд<br>
+            хүрэлцэн ирэхийг урьж байна.
+        </p>
+
+        <div class="details">
+
+            <p>♡ Хүндэтгэсэн</p>
+            <h2>Бат-Эрдэнийн гэр бүл</h2>
+
+            <p>📅 2026 оны 12 сарын 31 </p>
+            <p>🕒 12:00 цагт</p>
+
+            <p>📍 Байршил:
+                <a href="https://maps.app.goo.gl/3Ci6oxoCYkWPHr1Z8?g_st=ic"
+                   target="_blank"
+                   style="color:#98783d;">
+                   Google Maps 🗺️
+                </a>
+            </p>
+
+            <button type="button" onclick="showAddress()">
+                Дэлгэрэнгүй
+            </button>
+
+            <p id="address" hidden>
+                🏠 131/1 байр<br>
+                2-р орц 5 давхар 70 тоот
+            </p>
+
+        </div>
+
+        <p>
+            Таныг хүрэлцэн ирэхийг<br>
+            чин сэтгэлээсээ хүлээж байна.
+        </p>
+
+        <div class="footer">With love ♡</div>
+
+    </div>
+
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+const cover = document.getElementById("cover");
+
+function startMusic() {
+    music.play().catch(error => {
+        console.log("Хөгжим тоглуулах боломжгүй:", error);
+    });
+}
+
+// Эхний нүүрэнд нэг удаа дарахад хөгжим эхэлнэ
+cover.addEventListener("click", startMusic);
+
+function openInvite() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+}
+
+function showAddress() {
+    const address = document.getElementById("address");
+    address.hidden = !address.hidden;
+}
+</script>
+
+</body>
+</html>
